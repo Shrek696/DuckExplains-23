@@ -130,6 +130,7 @@ The website does not request, store or check your passwords.
   ransomware and spyware
 - [Part 24](https://shrek696.github.io/DuckExplains-24/): how encryption works
 - [Part 25](https://shrek696.github.io/DuckExplains-25/): firewalls, network traffic, ports, rules and traffic directions
+- [Part 26](https://shrek696.github.io/DuckExplains-26/): antivirus
 
 ---
 
