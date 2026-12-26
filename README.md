@@ -122,6 +122,8 @@ The website does not request, store or check your passwords.
   rows, columns, primary keys and foreign keys
 - [Part 19](https://shrek696.github.io/DuckExplains-19/): internet,
   IP addresses, DNS, routers and data packets
+- [Part 20](https://shrek696.github.io/DuckExplains-20/): operating systems, kernels,
+  processes, file systems and drivers
 - [Part 21](https://shrek696.github.io/DuckExplains-21/): cybersecurity,
   assets, threats, vulnerabilities and risk
 - [Part 22](https://shrek696.github.io/DuckExplains-22/): malware, viruses, Trojans,
