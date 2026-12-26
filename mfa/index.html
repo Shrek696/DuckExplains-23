@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck wants another layer of protection
+  5. Card 2        MFA = checking different types of proof
+  6. Card 3        What can prove your identity?
+  7. Card 4        Two passwords or two factors?
+  8. Card 5        Unexpected login request. Should you approve?
+  9. Card 6        MFA uses different authentication factors
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is MFA? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is MFA?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="strong" viewBox="0 0 100 100"><path d="M27 46V30Q27 9 50 9Q73 9 73 30V46" fill="none" stroke="#b9bcc4" stroke-width="16"/><path d="M27 38V30Q27 9 50 9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><rect x="6" y="40" width="88" height="57" rx="12" fill="#45edaa"/><path d="M6 52Q6 40 18 40H24V97H18Q6 97 6 85ZM94 52Q94 40 82 40H76V97H82Q94 97 94 85Z" fill="#7d8798"/><path d="M6 80Q50 91 94 80V85Q94 97 82 97H18Q6 97 6 85Z" fill="#000" opacity=".17"/><circle cx="15" cy="51" r="4" fill="#fff"/><circle cx="85" cy="51" r="4" fill="#fff"/><circle cx="15" cy="83" r="4" fill="#fff"/><circle cx="85" cy="83" r="4" fill="#fff"/><path d="M32 58V54Q32 49 37 49H40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><circle cx="50" cy="63" r="8" fill="#24262d"/><path d="M50 65V80" stroke="#24262d" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="gold" viewBox="0 0 100 100"><path d="M44 50H92V70M74 50V66" fill="none" stroke="#0b0d14" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="50" r="18" fill="none" stroke="#0b0d14" stroke-width="21"/><path d="M44 50H92V70M74 50V66" fill="none" stroke="#ffc247" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="50" r="18" fill="none" stroke="#ffc247" stroke-width="13"/></symbol>
+    <symbol id="door" viewBox="0 0 100 100"><g transform="translate(24 2) scale(.4)"><rect width="130" height="240" rx="10" fill="currentColor"/><rect width="130" height="240" rx="10" fill="#000" opacity=".35"/><rect x="11" y="11" width="108" height="229" rx="4" fill="currentColor"/><path d="M27 30H103V92H27ZM27 140H103V216H27Z" fill="#000" opacity=".17"/><circle cx="101" cy="118" r="8" fill="#ffd91a"/></g></symbol>
+    <symbol id="shield" viewBox="0 0 100 100"><path d="M50 4Q68 16 90 17V47Q90 80 50 97Q10 80 10 47V17Q32 16 50 4Z" fill="#45edaa"/><path d="M50 4Q68 16 90 17V47Q90 80 50 97Z" fill="#000" opacity=".17"/><path d="M20 45V26Q30 25 38 21" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M30 50L45 65L71 35" fill="none" stroke="#0b0d14" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="phone" viewBox="0 0 100 100"><rect x="22" y="2" width="56" height="96" rx="12" fill="#fff"/><rect x="29" y="12" width="42" height="70" rx="4" fill="#3f8cff"/><path d="M29 62L71 34V78Q71 82 67 82H33Q29 82 29 78Z" fill="#fff" opacity=".22"/><circle cx="50" cy="90" r="4" fill="#b9bcc4"/><circle cx="50" cy="35" r="13" fill="none" stroke="#fff" stroke-width="5"/><path d="M50 27V35L56 39" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="33" y="57" width="34" height="15" rx="5" fill="#24262d"/><circle cx="41" cy="64.500" r="3" fill="#45edaa"/><circle cx="50" cy="64.500" r="3" fill="#45edaa"/><circle cx="59" cy="64.500" r="3" fill="#45edaa"/></symbol>
+    <symbol id="security-key" viewBox="0 0 100 100"><path d="M70 36H97V64H70Z" fill="#b9bcc4"/><path d="M80 43H90V48H80ZM80 52H90V57H80Z" fill="#24262d"/><rect x="3" y="26" width="70" height="48" rx="14" fill="#b794ff"/><path d="M3 58Q38 67 73 58V60Q73 74 59 74H17Q3 74 3 60Z" fill="#000" opacity=".17"/><circle cx="17" cy="50" r="6" fill="#0b0d14"/><circle cx="46" cy="50" r="15" fill="#ffd91a"/><circle cx="46" cy="50" r="8" fill="none" stroke="#c95a00" stroke-width="3.500"/><path d="M13 37Q14 33 19 33H29" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="finger" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="20" fill="#24262d"/><path d="M50 50V62Q50 72 44 80M39 72Q41 67 41 60V50A9 9 0 0 1 59 50V62Q59 74 54 83M28 72Q32 64 32 56V50A18 18 0 0 1 68 50V60Q68 70 65 78M22 58V50A28 28 0 0 1 50 22Q60 22 67 28M74 36Q78 43 78 51V62" fill="none" stroke="#45edaa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="check" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#4fdc6b"/><path d="M29 52L44 67L72 35" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: What is MFA?">
+
+  <section id="card-1">
+    <h1>The duck wants another layer of protection</h1>
+    <button class="scene-button" aria-label="Tap the door">
+      <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="0" y="75" width="179" height="179"/></g><use href="#door" x="154" y="3" width="242" height="242" color="#54baff"/><use href="#strong" x="224" y="84" width="103" height="103"/><use href="#gold" x="109" y="141" width="96" height="96"/><g class="after"><g class="pop-in" style="--wait:0.00s"><circle cx="345" cy="203" r="41" fill="#151720" stroke="white" stroke-dasharray="9 6" stroke-width="5"/><text x="345" y="220" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="50" text-anchor="middle">?</text></g></g>
+    </svg>
+    </button>
+    <p aria-live="polite">Tap the door</p>
+  </section>
+
+  <section id="card-2">
+    <h2>MFA = checking different types of proof</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <use href="#door" x="0" y="6" width="183" height="183" color="#54baff"/><use href="#strong" x="48" y="62" width="86" height="86"/><g class="before"><g class="hopper"><use href="#duck" x="209" y="36" width="174" height="174"/></g></g><g class="after"><g class="pop-in" style="--wait:0.00s"><use href="#phone" x="213" y="0" width="162" height="162"/><use href="#shield" x="309" y="68" width="85" height="85"/><use href="#check" x="4" y="195" width="43" height="43"/><text x="111" y="225" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="24" text-anchor="middle">Password</text><use href="#check" x="186" y="195" width="43" height="43"/><text x="315" y="225" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Authenticator</text></g></g>
+    </svg>
+    <button class="action-btn">Add protection</button>
+    <p aria-live="polite">MFA means multi-factor authentication.</p>
+    <small>Two-factor authentication is MFA with two factors.</small>
+  </section>
+
+  <section id="card-3">
+    <h2>What can prove your identity?</h2>
+    <div class="things">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="27" width="92" height="46" rx="14" fill="#24262d"/><circle cx="20" cy="50" r="6.4" fill="white"/><circle cx="40" cy="50" r="6.4" fill="white"/><circle cx="60" cy="50" r="6.4" fill="white"/><circle cx="80" cy="50" r="6.4" fill="white"/></svg><b>Know</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#security-key" x="0" y="0" width="100" height="100"/></svg><b>Have</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#finger" x="0" y="0" width="100" height="100"/></svg><b>Are</b></button>
+    </div>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#duck" x="80" y="0" width="257" height="257"/></g></g>
+      <g class="option still o0"><g class="pop-in" style="--wait:0.00s"><rect x="28" y="78" width="344" height="114" rx="15" fill="#24262d"/><circle cx="68" cy="135" r="14.08" fill="white"/><circle cx="112" cy="135" r="14.08" fill="white"/><circle cx="156" cy="135" r="14.08" fill="white"/><circle cx="200" cy="135" r="14.08" fill="white"/><circle cx="244" cy="135" r="14.08" fill="white"/><circle cx="288" cy="135" r="14.08" fill="white"/><circle cx="332" cy="135" r="14.08" fill="white"/></g></g>
+      <g class="option still o1"><g class="pop-in" style="--wait:0.00s"><use href="#security-key" x="86" y="14" width="228" height="228"/></g></g>
+      <g class="option still o2"><g class="pop-in" style="--wait:0.00s"><use href="#finger" x="86" y="14" width="228" height="228"/></g></g>
+    </svg>
+    <p aria-live="polite">Tap all three</p>
+  </section>
+
+  <section id="card-4">
+    <h2>Two passwords or two factors?</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#duck" x="84" y="4" width="232" height="232"/></g></g>
+      <g class="option still o0"><g class="pop-in" style="--wait:0.00s"><use href="#gold" x="0" y="26" width="195" height="195"/></g><g class="pop-in" style="--wait:0.12s"><use href="#gold" x="200" y="26" width="195" height="195"/></g></g>
+      <g class="option still o1"><g class="pop-in" style="--wait:0.00s"><rect x="0" y="85" width="175" height="88" rx="15" fill="#24262d"/><circle cx="32" cy="129" r="11.84" fill="white"/><circle cx="69" cy="129" r="11.84" fill="white"/><circle cx="106" cy="129" r="11.84" fill="white"/><circle cx="143" cy="129" r="11.84" fill="white"/></g><g class="pop-in" style="--wait:0.12s"><use href="#security-key" x="183" y="17" width="200" height="200"/></g><g class="pop-in" style="--wait:0.24s"><use href="#shield" x="297" y="154" width="103" height="103"/></g></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Two passwords</button>
+      <button data-side="1" aria-pressed="false">Password and security key</button>
+    </div>
+    <p aria-live="polite">Try both</p>
+    <small>Security keys and compatible passkeys resist phishing.</small>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Unexpected login request. Should you approve?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#phone" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#shield" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#security-key" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers side-by-side">
+      <button id="wrong-answer" data-feedback="Nope. Unexpected requests deserve caution.">Yes</button>
+      <button id="right-answer" data-feedback="Right! Only approve requests you started.">No</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#shield" x="169" y="275" width="64" height="64"/>
+    </svg>
+    <h2>MFA uses different authentication factors</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../index.html">All lessons</a>
+      <button id="play-again">Play again</button>
+    </div>
+    <small>Five password security concepts learned!</small>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>

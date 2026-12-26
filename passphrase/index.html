@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+==============================================================
+   _   _ _____ __  __ _
+  | | | |_   _|  \/  | |
+  | |_| | | | | |\/| | |
+  |  _  | | | | |  | | |___
+  |_| |_| |_| |_|  |_|_____|
+
+  WHAT IS ON THE PAGE: text, buttons and the duck
+==============================================================
+
+  In this file, from top to bottom:
+  1. Page info     the title, and where the look and taps live
+  2. Drawings      the duck and the small pictures
+  3. Home button   back to the start page
+  4. Card 1        The duck struggles to remember passwords
+  5. Card 2        Passphrase = several words used as a password
+  6. Card 3        Put the words together
+  7. Card 4        Famous quote or random words?
+  8. Card 5        Should you copy this example?
+  9. Card 6        Passphrase = several randomly chosen words
+  10. Dots + arrow where you are, and the next card
+
+  Try it: change a question and reload the page.
+==============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What is a passphrase? Tap and swipe to learn.">
+  <meta name="theme-color" content="#000000">
+  <title>What is a passphrase?</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<svg class="drawings" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 -26 240 236">
+      <path class="duck-body" d="M22 96C22 84 34 82 42 92C58 110 84 112 104 100C88 76 96 30 140 28C184 28 198 68 182 98C210 122 206 174 160 192C104 210 28 188 22 96Z"/>
+      <path d="M24 120C60 176 150 184 198 138C196 164 184 183 160 192C108 210 38 192 24 120Z" fill="#000" opacity=".17"/>
+      <path d="M66 134C84 116 126 116 142 138C130 168 86 172 66 134Z" fill="#000" opacity=".13"/>
+      <path d="M110 58C114 44 126 36 140 36" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+      <path d="M180 72C200 66 220 72 224 82C212 94 192 96 178 92Z" fill="#ff8a1f"/>
+      <path d="M182 84C198 86 212 85 224 82C212 94 192 96 178 92Z" fill="#c95a00"/>
+      <path d="M112 54L196 54L192 74C188 84 172 84 166 70L160 66L154 70C150 88 128 88 124 72L122 62L112 60Z" fill="#0b0d14" stroke="#0b0d14" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M132 76L140 60M174 74L181 60" stroke="#3fd8ff" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+
+    <g id="box-back">
+      <path class="box-inside" d="M72 204H328L360 246H40Z"/>
+      <path class="box-edge" d="M72 204H328L334 212H66Z"/>
+    </g>
+    <g id="box-front">
+      <path class="box-side" d="M40 240H360V366Q360 380 346 380H54Q40 380 40 366Z"/>
+      <path d="M40 336C130 356 270 356 360 336V366Q360 380 346 380H54Q40 380 40 366Z" fill="#000" opacity=".17"/>
+      <path class="box-edge" d="M34 240H366V252H34Z"/>
+      <path d="M130 278L272 272L275 338L133 344Z" fill="#fff"/>
+    </g>
+    <g id="box-lid">
+      <path class="box-edge" d="M72 200H328L372 238H28Z"/>
+      <path class="box-side" d="M28 238H372V268Q372 274 366 274H34Q28 274 28 268Z"/>
+      <path d="M28 262H372V268Q372 274 366 274H34Q28 274 28 268Z" fill="#000" opacity=".17"/>
+      <path d="M176 200H224L230 238V274H170V238Z" fill="#fff" opacity=".55"/>
+    </g>
+    <clipPath id="box-walls"><path d="M-400 -600H800V374H-400Z"/></clipPath>
+    <symbol id="strong" viewBox="0 0 100 100"><path d="M27 46V30Q27 9 50 9Q73 9 73 30V46" fill="none" stroke="#b9bcc4" stroke-width="16"/><path d="M27 38V30Q27 9 50 9" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><rect x="6" y="40" width="88" height="57" rx="12" fill="#45edaa"/><path d="M6 52Q6 40 18 40H24V97H18Q6 97 6 85ZM94 52Q94 40 82 40H76V97H82Q94 97 94 85Z" fill="#7d8798"/><path d="M6 80Q50 91 94 80V85Q94 97 82 97H18Q6 97 6 85Z" fill="#000" opacity=".17"/><circle cx="15" cy="51" r="4" fill="#fff"/><circle cx="85" cy="51" r="4" fill="#fff"/><circle cx="15" cy="83" r="4" fill="#fff"/><circle cx="85" cy="83" r="4" fill="#fff"/><path d="M32 58V54Q32 49 37 49H40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/><circle cx="50" cy="63" r="8" fill="#24262d"/><path d="M50 65V80" stroke="#24262d" stroke-width="7" stroke-linecap="round"/></symbol>
+    <symbol id="pineapple" viewBox="0 0 100 100"><path d="M50 40C38 36 26 30 21 17C32 17 38 21 42 26C38 16 42 7 50 2C58 7 62 16 58 26C62 21 68 17 79 17C74 30 62 36 50 40Z" fill="#4fdc6b"/><path d="M50 38C46 28 46 18 50 10C54 18 54 28 50 38Z" fill="#000" opacity=".17"/><rect x="24" y="34" width="52" height="63" rx="25" fill="#ffca45"/><path d="M29 50L62 95M45 35L75 76M26 72L42 96M71 50L38 95M55 35L25 76M74 72L58 96" stroke="#c95a00" stroke-width="3.500" stroke-linecap="round" opacity=".6"/><path d="M25 79Q50 88 75 79Q71 97 50 97Q29 97 25 79Z" fill="#000" opacity=".17"/><path d="M31 57Q31 45 40 41" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="mountain" viewBox="0 0 100 100"><path d="M40 90L68 34Q71 29 74 34L97 82Q100 90 92 90Z" fill="#454853"/><path d="M8 90Q0 90 4 82L38 17Q42 10 46 17L82 82Q86 90 78 90Z" fill="#7d8798"/><path d="M42 12Q44 12 46 17L82 82Q86 90 78 90H52Q60 50 42 12Z" fill="#000" opacity=".17"/><path d="M25 42L38 17Q42 10 46 17L60 42L51 38L43 47L34 38Z" fill="#fff"/><path d="M62 46L68 34Q71 29 74 34L80 46L74 43L70 48L66 43Z" fill="#fff"/></symbol>
+    <symbol id="rainbow" viewBox="0 0 100 100"><path d="M10 74V62A40 40 0 0 1 90 62V74" fill="none" stroke="#ff4438" stroke-width="9"/><path d="M19 74V62A31 31 0 0 1 81 62V74" fill="none" stroke="#ffd91a" stroke-width="9"/><path d="M28 74V62A22 22 0 0 1 72 62V74" fill="none" stroke="#4fdc6b" stroke-width="9"/><path d="M37 74V62A13 13 0 0 1 63 62V74" fill="none" stroke="#3f8cff" stroke-width="9"/><path d="M13 88A11 11 0 0 1 11 67A13 13 0 0 1 33 66A11 11 0 0 1 35 88ZM65 88A11 11 0 0 1 67 66A13 13 0 0 1 89 67A11 11 0 0 1 87 88Z" fill="#fff"/><path d="M2 80Q22 86 46 80Q43 88 35 88H13Q5 88 2 80ZM54 80Q78 86 98 80Q95 88 87 88H65Q57 88 54 80Z" fill="#000" opacity=".13"/></symbol>
+    <symbol id="bicycle" viewBox="0 0 100 100"><circle cx="23" cy="66" r="18" fill="none" stroke="#fff" stroke-width="7"/><circle cx="77" cy="66" r="18" fill="none" stroke="#fff" stroke-width="7"/><path d="M23 66L36 38H66L48 66ZM36 38L48 66M66 38L77 66" fill="none" stroke="#ff4438" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 38L33 28M66 38L62 22H74" fill="none" stroke="#b9bcc4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 26H41" stroke="#ffd91a" stroke-width="8" stroke-linecap="round"/><circle cx="48" cy="66" r="6" fill="#ffd91a"/><circle cx="23" cy="66" r="4" fill="#b9bcc4"/><circle cx="77" cy="66" r="4" fill="#b9bcc4"/></symbol>
+    <symbol id="moon" viewBox="0 0 100 100"><path d="M62 6A45 45 0 1 0 94 66A38 38 0 0 1 62 6Z" fill="#ffd91a"/><path d="M8 62A45 45 0 0 0 94 66C70 88 30 88 8 62Z" fill="#000" opacity=".17"/><circle cx="31" cy="42" r="7" fill="#000" opacity=".13"/><circle cx="44" cy="66" r="9" fill="#000" opacity=".13"/><circle cx="25" cy="62" r="4" fill="#000" opacity=".13"/><path d="M17 34Q23 21 35 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/></symbol>
+    <symbol id="bubble" viewBox="0 0 100 100"><path d="M18 8H82Q96 8 96 22V58Q96 72 82 72H50L27 92L31 72H18Q4 72 4 58V22Q4 8 18 8Z" fill="#fff"/><path d="M4 56Q50 68 96 56V58Q96 72 82 72H50L27 92L31 72H18Q4 72 4 58Z" fill="#000" opacity=".13"/><path d="M27 52V38Q27 25 42 24V31Q36 32 36 37H44V52ZM55 52V38Q55 25 70 24V31Q64 32 64 37H72V52Z" fill="#3f8cff"/></symbol>
+  </defs>
+</svg>
+
+<a class="home-button" href="../index.html" aria-label="Start page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11L12 4L20 11V20H14V14H10V20H4Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+</a>
+
+<main id="feed" tabindex="0" aria-label="Lesson: What is a passphrase?">
+
+  <section id="card-1">
+    <h1>The duck struggles to remember passwords</h1>
+    <button class="scene-button" aria-label="Tap the duck">
+      <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="hopper"><use href="#duck" x="0" y="35" width="216" height="216"/></g><text x="273" y="64" fill="currentColor" font-family="Outfit, sans-serif" font-weight="700" font-size="58" text-anchor="middle">•••</text><text x="317" y="128" fill="currentColor" font-family="Outfit, sans-serif" font-weight="700" font-size="45" text-anchor="middle">✱ ✱</text><text x="278" y="197" fill="currentColor" font-family="Outfit, sans-serif" font-weight="700" font-size="47" text-anchor="middle">••••</text><text x="205" y="102" fill="currentColor" font-family="Outfit, sans-serif" font-weight="700" font-size="35" text-anchor="middle">✱</text><g class="after"><g class="pop-in" style="--wait:0.00s"><text x="161" y="84" fill="currentColor" font-family="Outfit, sans-serif" font-weight="700" font-size="86" text-anchor="middle">?</text></g></g>
+    </svg>
+    </button>
+    <p aria-live="polite">Tap the duck</p>
+  </section>
+
+  <section id="card-2">
+    <h2>Passphrase = several words used as a password</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="before"><g class="hopper"><use href="#duck" x="79" y="7" width="246" height="246"/></g></g><g class="after"><g class="pop-in" style="--wait:0.00s"><rect x="7" y="12" width="122" height="116" rx="15" fill="#24262d"/><use href="#pineapple" x="28" y="14" width="80" height="80"/><text x="68" y="115" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Pineapple</text></g><g class="pop-in" style="--wait:0.12s"><rect x="139" y="12" width="122" height="116" rx="15" fill="#24262d"/><use href="#mountain" x="160" y="14" width="80" height="80"/><text x="200" y="115" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Mountain</text></g><g class="pop-in" style="--wait:0.24s"><rect x="271" y="12" width="122" height="116" rx="15" fill="#24262d"/><use href="#rainbow" x="292" y="14" width="80" height="80"/><text x="332" y="115" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Rainbow</text></g><g class="pop-in" style="--wait:0.36s"><rect x="73" y="142" width="122" height="116" rx="15" fill="#24262d"/><use href="#bicycle" x="94" y="144" width="80" height="80"/><text x="134" y="245" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Bicycle</text></g><g class="pop-in" style="--wait:0.48s"><rect x="205" y="142" width="122" height="116" rx="15" fill="#24262d"/><use href="#moon" x="226" y="144" width="80" height="80"/><text x="266" y="245" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Moon</text></g></g>
+    </svg>
+    <button class="action-btn">Show words</button>
+    <p aria-live="polite">Words can be easier to remember.</p>
+  </section>
+
+  <section id="card-3">
+    <h2>Put the words together</h2>
+    <div class="things tiles">
+      <button class="thing" data-side="0" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#pineapple" x="0" y="0" width="100" height="100"/></svg><b>Pineapple</b></button>
+      <button class="thing" data-side="1" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mountain" x="0" y="0" width="100" height="100"/></svg><b>Mountain</b></button>
+      <button class="thing" data-side="2" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#rainbow" x="0" y="0" width="100" height="100"/></svg><b>Rainbow</b></button>
+      <button class="thing" data-side="3" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#bicycle" x="0" y="0" width="100" height="100"/></svg><b>Bicycle</b></button>
+      <button class="thing" data-side="4" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#moon" x="0" y="0" width="100" height="100"/></svg><b>Moon</b></button>
+    </div>
+    <div class="sequence" aria-live="polite"></div>
+    <template><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#strong" width="100" height="100"/></svg></template>
+    <p aria-live="polite">Tap all five</p>
+    <small>Example only. Never use these words.</small>
+  </section>
+
+  <section id="card-4">
+    <h2>Famous quote or random words?</h2>
+    <svg class="scene" viewBox="0 0 400 270" aria-hidden="true">
+      <g class="idle"><g class="hopper"><use href="#duck" x="84" y="4" width="232" height="232"/></g></g>
+      <g class="option still o0"><g class="hopper"><use href="#duck" x="0" y="83" width="182" height="182"/></g><g class="pop-in" style="--wait:0.00s"><use href="#bubble" x="156" y="0" width="234" height="234"/></g></g>
+      <g class="option still o1"><g class="pop-in" style="--wait:0.00s"><rect x="7" y="12" width="122" height="116" rx="15" fill="#24262d"/><use href="#pineapple" x="28" y="14" width="80" height="80"/><text x="68" y="115" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Pineapple</text></g><g class="pop-in" style="--wait:0.12s"><rect x="139" y="12" width="122" height="116" rx="15" fill="#24262d"/><use href="#mountain" x="160" y="14" width="80" height="80"/><text x="200" y="115" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Mountain</text></g><g class="pop-in" style="--wait:0.24s"><rect x="271" y="12" width="122" height="116" rx="15" fill="#24262d"/><use href="#rainbow" x="292" y="14" width="80" height="80"/><text x="332" y="115" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Rainbow</text></g><g class="pop-in" style="--wait:0.36s"><rect x="73" y="142" width="122" height="116" rx="15" fill="#24262d"/><use href="#bicycle" x="94" y="144" width="80" height="80"/><text x="134" y="245" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Bicycle</text></g><g class="pop-in" style="--wait:0.48s"><rect x="205" y="142" width="122" height="116" rx="15" fill="#24262d"/><use href="#moon" x="226" y="144" width="80" height="80"/><text x="266" y="245" fill="white" font-family="Outfit, sans-serif" font-weight="700" font-size="22" text-anchor="middle">Moon</text></g></g>
+    </svg>
+    <div class="switch">
+      <button data-side="0" aria-pressed="false">Famous quote</button>
+      <button data-side="1" aria-pressed="false">Random words</button>
+    </div>
+    <p aria-live="polite">Try both</p>
+    <small>Choose unrelated words at random.</small>
+  </section>
+
+  <section id="card-5" class="box-closed">
+    <h2>Should you copy this example?</h2>
+    <svg class="scene" viewBox="-80 -40 560 426" aria-hidden="true">
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="box-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <g class="flying-thing"><use href="#pineapple" x="-30" y="76" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#rainbow" x="66" y="-36" width="118" height="118"/></g>
+      <g class="flying-thing"><use href="#moon" x="314" y="66" width="118" height="118"/></g>
+      <use href="#box-front"/>
+      <text class="number-word ink" x="203" y="323" font-size="42">?</text>
+      <g class="box-lid"><use href="#box-lid"/></g>
+    </svg>
+    <div class="answers">
+      <button id="wrong-answer" data-feedback="Nope. Everyone can see this example.">Yes</button>
+      <button id="right-answer" data-feedback="Right! Create your own unique passphrase.">No</button>
+    </div>
+    <p id="card-5-text" aria-live="polite"></p>
+  </section>
+
+  <section id="card-6">
+    <svg class="scene" viewBox="0 70 400 316" role="img" aria-label="A happy duck in its box">
+      <circle cx="200" cy="216" r="176"/>
+      <use href="#box-back"/>
+      <g clip-path="url(#box-walls)"><g class="happy-duck"><use href="#duck" x="70" y="25" width="260" height="256"/></g></g>
+      <use href="#box-front"/>
+      <use href="#pineapple" x="169" y="275" width="64" height="64"/>
+    </svg>
+    <h2>Passphrase = several randomly chosen words</h2>
+    <div class="last-buttons">
+      <a class="big-link" href="../password-manager/index.html">Next: What is a password manager?</a>
+      <button id="play-again">Play again</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="next-button" aria-label="Next">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+</body>
+</html>
