@@ -128,6 +128,7 @@ The website does not request, store or check your passwords.
   assets, threats, vulnerabilities and risk
 - [Part 22](https://shrek696.github.io/DuckExplains-22/): malware, viruses, Trojans,
   ransomware and spyware
+- [Part 24](https://shrek696.github.io/DuckExplains-24/): how encryption works
 
 ---
 
